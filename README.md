@@ -2,9 +2,9 @@
 
 Aplicativo para **desenhar a planta da casa com medidas reais** e ver o resultado em **3D**, feito para usar com o dedo no tablet **Amazon Fire HD 10** (funciona também em celular Android, iPad e computador).
 
-👉 **Abrir o app:** https://orleiluis.github.io/planta-3d/
+👉 **Abrir o app:** https://orleiluis.github.io/Arquitura/
 
-👉 **Baixar o APK (opcional):** https://github.com/orleiluis/planta-3d/releases/latest
+👉 **Baixar o APK (opcional):** https://github.com/orleiluis/Arquitura/releases/latest
 
 ---
 
@@ -26,7 +26,7 @@ Aplicativo para **desenhar a planta da casa com medidas reais** e ver o resultad
 
 ### Opção 1 – Pelo navegador Silk (recomendado, mais simples)
 
-1. Abra o **Silk** no tablet e entre em **https://orleiluis.github.io/planta-3d/**
+1. Abra o **Silk** no tablet e entre em **https://orleiluis.github.io/Arquitura/**
 2. Para ter um ícone na tela inicial: toque no menu **⋮** do Silk → **Adicionar à tela inicial** (em algumas versões aparece como *“Instalar app”* ou *“Adicionar à página inicial”*).
 3. Pronto: o ícone **Planta 3D** abre o app em tela cheia. Seus desenhos ficam guardados no tablet.
 
@@ -37,7 +37,7 @@ Aplicativo para **desenhar a planta da casa com medidas reais** e ver o resultad
 O Fire OS não tem Google Play, mas aceita instalar APK:
 
 1. No tablet, vá em **Configurações → Segurança e privacidade → Apps de fontes desconhecidas** e permita o **Silk** (ou o app *Arquivos*).
-2. Pelo Silk, abra **https://github.com/orleiluis/planta-3d/releases/latest** e toque em **planta-3d.apk**.
+2. Pelo Silk, abra **https://github.com/orleiluis/Arquitura/releases/latest** e toque em **planta-3d.apk**.
 3. Abra o arquivo baixado (notificação ou app *Arquivos → Downloads*) e toque em **Instalar**.
 
 O APK é gerado automaticamente pelo GitHub a cada atualização do código.
