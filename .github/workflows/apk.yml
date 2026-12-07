@@ -1,0 +1,47 @@
+name: Gerar APK (Android / Fire OS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk planta-3d.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planta-3d-apk
+          path: planta-3d.apk
+      - name: Publicar na página de Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: Planta 3D – APK para Fire HD 10
+          body: |
+            APK para instalar no tablet Amazon Fire (Fire OS) ou qualquer Android.
+            Baixe o arquivo **planta-3d.apk** abaixo pelo navegador Silk e abra-o para instalar.
+            Gerado automaticamente a partir do commit ${{ github.sha }}.
+          files: planta-3d.apk
+          make_latest: true

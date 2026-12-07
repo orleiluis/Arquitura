@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#24303f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Desenhe a planta da sua casa com medidas e veja em 3D." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>Planta 3D</title>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <span class="logo">⌂</span>
+        <input id="projName" class="proj-name" aria-label="Nome do projeto" />
+      </div>
+      <div class="group">
+        <button id="btnUndo" class="icon-btn" title="Desfazer">↶<span>Desfazer</span></button>
+        <button id="btnRedo" class="icon-btn" title="Refazer">↷<span>Refazer</span></button>
+      </div>
+      <div class="group seg" id="viewSeg">
+        <button data-view="2d" class="active">2D</button>
+        <button data-view="split">2D + 3D</button>
+        <button data-view="3d">3D</button>
+      </div>
+      <div class="group">
+        <button id="btnMenu" class="icon-btn" title="Menu">☰<span>Menu</span></button>
+      </div>
+    </header>
+
+    <nav id="tools" aria-label="Ferramentas">
+      <button data-tool="select" class="active"><b>↖</b><span>Selecionar</span></button>
+      <button data-tool="wall"><b>▬</b><span>Parede</span></button>
+      <button data-tool="room"><b>▭</b><span>Cômodo</span></button>
+      <button data-tool="door"><b>🚪</b><span>Porta</span></button>
+      <button data-tool="window"><b>⊞</b><span>Janela</span></button>
+      <button data-tool="measure"><b>📏</b><span>Trena</span></button>
+      <button data-tool="erase"><b>⌫</b><span>Apagar</span></button>
+      <div class="spacer"></div>
+      <button id="btnFinish" class="finish hidden"><b>✓</b><span>Concluir</span></button>
+      <button id="btnFit"><b>⤢</b><span>Enquadrar</span></button>
+      <button id="btnZoomIn"><b>＋</b><span>Zoom</span></button>
+      <button id="btnZoomOut"><b>－</b><span>Zoom</span></button>
+    </nav>
+
+    <main id="stage" class="view-2d">
+      <section id="pane2d"><canvas id="plan"></canvas></section>
+      <section id="pane3d">
+        <div class="overlay3d">
+          <button id="cam3dIso">Perspectiva</button>
+          <button id="cam3dTop">De cima</button>
+          <button id="cam3dEye">Altura dos olhos</button>
+          <button id="cam3dShot">Salvar imagem</button>
+        </div>
+        <div class="help3d">1 dedo: girar · 2 dedos: zoom e mover</div>
+      </section>
+      <aside id="props"></aside>
+    </main>
+
+    <footer id="hint"></footer>
+
+    <div id="menu" class="sheet hidden" role="dialog" aria-label="Menu">
+      <div class="sheet-card">
+        <h2>Projeto</h2>
+        <button data-act="new">📄 Novo projeto</button>
+        <button data-act="example">🏠 Carregar exemplo de casa</button>
+        <button data-act="save">💾 Salvar arquivo (.json)</button>
+        <button data-act="open">📂 Abrir arquivo (.json)</button>
+        <button data-act="png">🖼️ Exportar planta (imagem PNG)</button>
+        <h2>Configurações</h2>
+        <label>Grade / ímã
+          <select id="setGrid">
+            <option value="0.01">1 cm</option>
+            <option value="0.05">5 cm</option>
+            <option value="0.1">10 cm</option>
+            <option value="0.25">25 cm</option>
+            <option value="0.5">50 cm</option>
+          </select>
+        </label>
+        <label>Espessura padrão das paredes (cm) <input id="setThick" inputmode="decimal" /></label>
+        <label>Pé-direito padrão (m) <input id="setHeight" inputmode="decimal" /></label>
+        <label class="check"><input type="checkbox" id="setAngle" /> Travar ângulos em 45°/90°</label>
+        <label class="check"><input type="checkbox" id="setDims" /> Mostrar cotas (medidas)</label>
+        <button data-act="close" class="primary">Fechar</button>
+        <p class="small">Tudo é salvo automaticamente neste aparelho. Use “Salvar arquivo” para guardar uma cópia.</p>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden />
+    <div id="toast" class="hidden"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
